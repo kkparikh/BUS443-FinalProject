@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    
+    <style>
+
+        /* Background */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #e61515cc, #67b7f7);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Login card in the center */
+        .login-card {
+            background: #ffffff;
+            width: 380px;
+            padding: 40px 45px 45px 30px;
+            border-radius: 16px;
+            box-shadow: 0px 12px 28px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+
+        /* Title on the login card */
+        .title {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        /* Input boxes for username and password */
+        .login-card input[type="text"],
+        .login-card input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 18px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        /* Login button styling */
+        .login-btn {
+            background: #e61515cc;
+            color: white;
+            padding: 12px 40px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.25s;
+            display: block;
+            margin: 15px auto 0 auto;   /* centers the button */
+        }
+
+        /* hover effect to the login button */
+        .login-btn:hover {
+            background: #e61515cc;
+        }
+
+        /* Footer-text style */
+        .footer-text {
+            margin-top: 15px;
+            font-size: 13px;
+            color: #666;
+        }
+        
+    </style>
+</head>
+
+<body>
+
+<div class="login-card">
+    <!-- Title on the login card -->
+    <div class="title">Welcome</div>
+
+    <form method="POST" action="{% url 'login' %}">
+        {% csrf_token %}
+
+        <!-- labels and input for username -->
+        <label style="float:left; font-size:14px; font-weight:600;">Username</label>
+        <input type="text" name="username">
+
+        <!-- labels and input for password -->
+        <label style="float:left; font-size:14px; font-weight:600;">Password</label>
+        <input type="password" name="password">
+
+        <!-- submit button -->
+        <button type="submit" class="login-btn">Log In</button>
+
+    </form>
+
+    <!-- footer text below the submit button -->
+    <div class="footer-text">
+        NC State BUS 443 • Final Project
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+{% extends "bookreservation/base_final.html" %}
+
+{% block content %}
+
+<h1>Dashboard</h1>
+
+<!-- Chart.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.7.1/chart.min.js"></script>
+
+
+<!-- Dashboard Cards -->
+<div class="row mt-4">
+
+    <!-- Total number of students -->
+    <div class="col-md-3 mb-3">
+        <div class="card shadow-sm p-3">
+            <h5>Total Students</h5>
+            <h2>{{ total_students }}</h2>
+        </div>
+    </div>
+
+    <!-- Average GPA -->
+    <div class="col-md-3 mb-3">
+        <div class="card shadow-sm p-3">
+            <h5>Average GPA</h5>
+            <h2>{{ avg_gpa }}</h2>
+        </div>
+    </div>
+
+    <!-- One card for each class year -->
+    {% for row in year_counts %}
+    <div class="col-md-3 mb-3">
+        <div class="card shadow-sm p-3">
+            <h5>{{ row.year }} Students</h5>
+            <h2>{{ row.total }}</h2>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+
+<!-- Bar Chart -->
+<h3 class="mt-5">Students by Class Year</h3>
+<canvas id="firstcanvas" width="400" height="200"></canvas>
+
+<script>
+    let mychart = document.getElementById("firstcanvas");
+
+    //Creating a bar chart using Chart.js
+    let newchart = new Chart(mychart, {
+
+        type: 'bar',
+        data: {
+            labels: [
+                {% for row in year_counts %}
+                    "{{ row.year }}",
+                {% endfor %}
+            ],
+            datasets: [{
+                label: "Students by Class Year",
+                data: [
+                    {% for row in year_counts %}
+                        {{ row.total }},
+                    {% endfor %}
+                ],
+                backgroundColor: 'rgba(230, 21, 21, 0.8)'
+            }]
+        },
+
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { stepSize: 1 }
+                }
+            }
+        }
+
+    });
+</script>
+
+
+
+
+
+
+{% endblock %}

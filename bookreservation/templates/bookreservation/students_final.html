@@ -1,0 +1,86 @@
+{% extends "bookreservation/base_final.html" %}
+
+{% block content %}
+
+<h1>Students</h1>
+
+<style>
+    /* main table styling */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0px 3px 10px rgba(0,0,0,0.1);
+    }
+
+    /* spacing and border */
+    th, td {
+        padding: 12px 16px;
+        border-bottom: 1px solid #eee;
+        text-align: left;
+    }
+
+    /* pagination */
+    th {
+        background: #e61515cc;
+        color: white;
+        font-size: 15px;
+    }
+
+    .pagination {
+        margin-top: 20px;
+        text-align: center;
+    }
+
+    .pagination a {
+        padding: 8px 14px;
+        background: #e61515cc;
+        color: white;
+        border-radius: 6px;
+        margin: 0 4px;
+        text-decoration: none;
+    }
+
+    .pagination a:hover {
+        background: #e61515cc;
+    }
+</style>
+
+<!-- Table of Students -->
+<table>
+    <tr>
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>Major</th>
+        <th>Year</th>
+        <th>GPA</th>
+    </tr>
+
+    <!-- display each student row -->
+    {% for s in page_obj %}
+    <tr>
+        <td>{{ s.firstname }}</td>
+        <td>{{ s.lastname }}</td>
+        <td>{{ s.major }}</td>
+        <td>{{ s.year }}</td>
+        <td>{{ s.gpa }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<!-- Pagination Controls -->
+<div class="pagination">
+    {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+    {% endif %}
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}">Next</a>
+    {% endif %}
+</div>
+
+
+
+
+{% endblock %}

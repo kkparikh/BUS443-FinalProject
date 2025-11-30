@@ -1,0 +1,136 @@
+{% extends "bookreservation/base_final.html" %}
+
+{% block content %}
+
+<style>
+    /* white box that holds the reservation form */
+    .container-reserve {
+        background: white;
+        width: 450px;
+        margin: auto;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+    }
+
+    label {
+        font-weight: bold;
+        margin-top: 15px;
+        display: block;
+    }
+
+    /* Dropdown menu styling */
+    select {
+        width: 100%;
+        padding: 10px;
+        margin-top: 6px;
+        border-radius: 8px;
+        font-size: 16px;
+        border: 1px solid #ccc;
+    }
+
+    /* Reserve button styling */
+    button {
+        width: 100%;
+        background: #e61515cc;
+        color: white;
+        padding: 12px;
+        font-size: 16px;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        margin-top: 30px;
+    }
+
+    button:hover {
+        background: #e61515cc;
+    }
+    
+    /* success message color */
+    .success {
+        background-color: #d4edda;
+        color: #145734;
+        border: 1px solid #c3e6cb;
+    }
+
+    /* error message color */
+    .error {
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+    }
+</style>
+
+<div class="container-reserve">
+    <div id="messageBox" style="display:none; padding:12px; margin-bottom:20px; border-radius: 8px; font-size:16px; font-weight:600;"></div>
+
+    <h2 class="text-center mb-4">Reserve a Book</h2>
+
+    <!-- Form for selecting the student and book -->
+    <form id="reservationForm">
+        {% csrf_token %}
+        <!-- Student dropdown -->
+        <label>Student:</label>
+        <select id="studentSelect">
+            {% for s in students %}
+            <option value="{{ s.studentid }}">{{ s.firstname }} {{ s.lastname }}</option>
+            {% endfor %}
+        </select>
+        <!-- Book dropdown -->
+        <label>Available Books:</label>
+        <select id="bookSelect">
+            {% for b in available_books %}
+            <option value="{{ b.bookid }}">{{ b.bookname }} ({{ b.authorname }})</option>
+            {% endfor %}
+        </select>
+
+        <button type="button" id="reserveBtn">Reserve</button>
+    </form>
+</div>
+
+<!-- AJAX Script -->
+<script>
+$(document).ready(function(){
+
+    $("#reserveBtn").click(function(){
+
+        $.ajax({
+            url: "{% url 'reserve_book' %}",
+            type: "POST",
+            data: {
+                student_id: $("#studentSelect").val(),
+                book_id: $("#bookSelect").val(),
+                csrfmiddlewaretoken: "{{ csrf_token }}"
+            },
+
+            success: function(response){
+
+                let box = $("#messageBox");
+
+                if(response.startsWith("Success")){
+                    box.removeClass().addClass("success");
+                } else {
+                    box.removeClass().addClass("error");
+                }
+
+                box.html(response);
+                box.show();
+
+                setTimeout(function(){
+                    box.hide();
+                }, 5000);
+
+                if(response.startsWith("Success")){
+                    $("#bookSelect option[value='" + $("#bookSelect").val() + "']").remove();
+                }
+            }
+        });
+    });
+
+});
+</script>
+
+
+
+
+{% endblock %}
